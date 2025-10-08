@@ -1,16 +1,37 @@
-import React from "react";
+import type { FC } from "react";
+import { useThemeColor } from "../hooks/useThemeColor";
+import { Divider } from "./Divider";
+import { cn } from "../utils";
 
-export const Paragraph = () => {
+interface Props {
+    title: string;
+    description: string;
+    sectionClassName?: string;
+    isDivider?: boolean;
+}
+
+export const Paragraph: FC<Props> = ({
+    title,
+    description,
+    sectionClassName,
+    isDivider,
+}) => {
+    const { titleColor } = useThemeColor();
+
     return (
-        <div>
-            <div>SUMMARY</div>
-            <div>
-                Frontend developer with 4 more years of experience working with
-                React and Next.js. I build responsive and user-friendly web
-                applications. I like working in a team and always focus on
-                results. Looking for a position in a product company where my
-                skills can help the business grow.
+        <section className={cn("bg-white pl-20 pr-10 py-4", sectionClassName)}>
+            <div className="flex gap-x-10">
+                <h3
+                    className="font-semibold flex-1/8 text-left text-[var(--title-color)]"
+                    style={
+                        { "--title-color": titleColor } as React.CSSProperties
+                    }
+                >
+                    {title}
+                </h3>
+                <div className="font-medium flex-7/8">{description}</div>
             </div>
-        </div>
+            {isDivider && <Divider />}
+        </section>
     );
 };

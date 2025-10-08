@@ -1,19 +1,19 @@
 import type { FC } from "react";
-import UserImg from "../assets/my-photo.png";
 
-interface Props {
+interface Header {
     name?: string;
     jobTitle?: string;
     clarification?: string;
     userPhoto?: string;
 }
 
-export const Header: FC<Props> = ({
-    name = "Oleksii Skrebtsov",
-    jobTitle = "Frontend developer",
-    clarification = "(React, Next)",
-    userPhoto = UserImg,
-}) => {
+interface Props {
+    header: Header;
+}
+
+export const Header: FC<Props> = ({ header }) => {
+    const { name, jobTitle, clarification, userPhoto } = header;
+
     return (
         <section className="flex justify-around items-center p-10">
             <div className="text-center text-slate-200">
