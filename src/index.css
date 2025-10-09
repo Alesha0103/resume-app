@@ -5,8 +5,9 @@
     font-weight: 500;
 }
 
+/* h-[297mm] */
 .a4-page {
-    @apply w-[210mm] h-[297mm];
+    @apply w-[210mm];
 }
 .p-page {
     @apply pl-[25mm] pr-[10mm];

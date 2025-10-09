@@ -3,12 +3,8 @@ import { Divider } from "./Divider";
 import { cn } from "../utils";
 import { useGeneralStore } from "../store/general";
 import { Contacts } from "./Contacts";
-
-interface IParagraph {
-    id: string;
-    title: string;
-    description: string;
-}
+import type { IContact, IExperience, IParagraph } from "../types";
+import { Experience } from "./Experience";
 
 interface Props {
     paragraph: IParagraph;
@@ -25,16 +21,24 @@ export const Paragraph: FC<Props> = ({
 
     const renderDescription = useMemo(() => {
         if (paragraph.id === "contacts")
-            return <Contacts description={paragraph.description} />;
+            return (
+                <Contacts description={paragraph.description as IContact[]} />
+            );
+        if (paragraph.id === "experience")
+            return (
+                <Experience
+                    experience={paragraph.description as IExperience[]}
+                />
+            );
         return (
             <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
-                {paragraph?.description}
+                {paragraph?.description as string}
             </div>
         );
     }, [paragraph]);
 
     return (
-        <section className={cn("bg-white p-page", sectionClassName)}>
+        <section className={cn("p-page", sectionClassName)}>
             <div className="flex gap-x-2">
                 <h3
                     className="font-semibold flex-1/5 text-left text-xs text-[var(--theme-color)]"

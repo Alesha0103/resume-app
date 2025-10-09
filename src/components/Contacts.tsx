@@ -1,22 +1,17 @@
 import { type FC } from "react";
 import { useGeneralStore } from "../store/general";
-
-interface IContact {
-    resource: string;
-    contact: string;
-}
+import type { IContact } from "../types";
 
 interface Props {
-    description: string;
+    description: IContact[];
 }
 
 export const Contacts: FC<Props> = ({ description }) => {
-    const json = JSON.parse(description);
     const { themeColor } = useGeneralStore();
 
     return (
         <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
-            {json.map((el: IContact) => {
+            {description.map((el: IContact) => {
                 const isEmail = el.resource.toLowerCase() === "email";
                 const href = isEmail ? `mailto:${el.contact}` : el.contact;
                 const target = isEmail ? undefined : "_blank";

@@ -7,7 +7,7 @@ export const Divider = () => {
             className="relative w-full py-4"
             style={{ "--theme-color": themeColor } as React.CSSProperties}
         >
-            <div className="absolute top-1/2 left-0 w-full h-0.5 bg-[var(--theme-color)] -translate-y-1/2" />
+            <div className="absolute top-1/2 left-0 w-full h-[2px] bg-[var(--theme-color)] -translate-y-1/2" />
         </div>
     );
 };
