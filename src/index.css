@@ -4,3 +4,10 @@
     font-family: "Quicksand", sans-serif;
     font-weight: 500;
 }
+
+.a4-page {
+    @apply w-[210mm] h-[297mm];
+}
+.p-page {
+    @apply pl-[25mm] pr-[10mm];
+}

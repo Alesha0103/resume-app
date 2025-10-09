@@ -1,7 +1,7 @@
 import type { FC } from "react";
-import { useThemeColor } from "../hooks/useThemeColor";
 import { Divider } from "./Divider";
 import { cn } from "../utils";
+import { useGeneralStore } from "../store/general";
 
 interface Props {
     title: string;
@@ -16,20 +16,20 @@ export const Paragraph: FC<Props> = ({
     sectionClassName,
     isDivider,
 }) => {
-    const { titleColor } = useThemeColor();
+    const { themeColor } = useGeneralStore();
 
     return (
-        <section className={cn("bg-white pl-20 pr-10 py-4", sectionClassName)}>
-            <div className="flex gap-x-10">
+        <section className={cn("bg-white p-page", sectionClassName)}>
+            <div className="flex gap-x-2">
                 <h3
-                    className="font-semibold flex-1/8 text-left text-[var(--title-color)]"
+                    className="font-semibold flex-1/5 text-left text-xs text-[var(--title-color)]"
                     style={
-                        { "--title-color": titleColor } as React.CSSProperties
+                        { "--title-color": themeColor } as React.CSSProperties
                     }
                 >
                     {title}
                 </h3>
-                <div className="font-medium flex-7/8">{description}</div>
+                <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">{description}</div>
             </div>
             {isDivider && <Divider />}
         </section>

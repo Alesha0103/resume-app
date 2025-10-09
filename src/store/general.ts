@@ -1,24 +1,23 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { ThemeColor } from "../enums";
 
 interface State {
-    theme: ThemeColor;
-    setThemeColor: (themeColor: ThemeColor) => void;
+    themeColor: string;
+    setThemeColor: (themeColor: string) => void;
 }
 
 export const useGeneralStore = create<State>()(
     persist(
         (set) => ({
-            theme: ThemeColor.BLUE,
-            setThemeColor: (theme: ThemeColor) => {
-                set({ theme });
+            themeColor: "#1F4E79",
+            setThemeColor: (themeColor: string) => {
+                set({ themeColor });
             },
         }),
         {
             name: "resume",
             partialize: (state) => ({
-                theme: state.theme,
+                themeColor: state.themeColor,
             }),
         }
     )
