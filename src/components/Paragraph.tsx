@@ -38,7 +38,7 @@ export const Paragraph: FC<Props> = ({
     }, [paragraph]);
 
     return (
-        <section className={cn("p-page", sectionClassName)}>
+        <div className={cn("p-page", sectionClassName)}>
             <div className="flex gap-x-2">
                 <h3
                     className="font-semibold flex-1/5 text-left text-xs text-[var(--theme-color)]"
@@ -51,6 +51,6 @@ export const Paragraph: FC<Props> = ({
                 {renderDescription}
             </div>
             {isDivider && <Divider />}
-        </section>
+        </div>
     );
 };

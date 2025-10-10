@@ -1,6 +1,5 @@
 import type { FC } from "react";
 import type { IExperience } from "../types";
-import { cn } from "../utils";
 
 interface Props {
     experience: IExperience[];
@@ -10,19 +9,21 @@ export const Experience: FC<Props> = ({ experience }) => {
     const formatResponsibilities = (
         text: string,
         responsibilityOnly?: boolean
-    ): string => {
+    ) => {
         if (responsibilityOnly) return text;
 
-        return (
-            "– " +
-            text
-                .trim()
-                .split(". ")
-                .filter(Boolean)
-                .map((sentence) => sentence.trim().replace(/\.$/, ""))
-                .join(".\n– ") +
-            "."
-        );
+        const textResult = text.trim().split(". ");
+        return textResult.map((result, idx) => {
+            const sentence = result.trim().endsWith(".")
+                ? result.trim()
+                : result.trim() + ".";
+            return (
+                <p className="flex gap-x-2" key={idx}>
+                    <span>–</span>
+                    {sentence}
+                </p>
+            );
+        });
     };
 
     return (
@@ -44,13 +45,15 @@ export const Experience: FC<Props> = ({ experience }) => {
                                 return (
                                     <li
                                         key={idx}
-                                        className="flex gap-x-2 ml-4 mt-1"
+                                        className="flex gap-x-2 ml-2 mt-1"
                                     >
-                                        •
+                                        <span className="font-extrabold text-md">
+                                            •
+                                        </span>
                                         <div id="TEST_ID">
                                             {(r.projectName ||
                                                 r.projectDuration) && (
-                                                <div className="mb-1">
+                                                <div className="mb-0">
                                                     <span className="italic font-medium">
                                                         {r.projectName}
                                                     </span>{" "}
@@ -61,19 +64,11 @@ export const Experience: FC<Props> = ({ experience }) => {
                                                     <br />
                                                 </div>
                                             )}
-                                            <p
-                                                className={cn(
-                                                    (r.projectName ||
-                                                        r.projectDuration) &&
-                                                        "ml-0"
-                                                )}
-                                            >
-                                                {formatResponsibilities(
-                                                    r.responsibility,
-                                                    !r.projectName &&
-                                                        !r.projectDuration
-                                                )}
-                                            </p>
+                                            {formatResponsibilities(
+                                                r.responsibility,
+                                                !r.projectName &&
+                                                    !r.projectDuration
+                                            )}
                                         </div>
                                     </li>
                                 );

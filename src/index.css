@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+body {
+    margin: 0;
+    padding: 0;
+}
+
 :root {
     font-family: "Quicksand", sans-serif;
     font-weight: 500;
 }
 
-/* h-[297mm] */
 .a4-page {
     @apply w-[210mm];
 }
