@@ -77,6 +77,7 @@ export const data = {
                                 "Developed an admin panel for managing users, admins, product cards, and payment tables. Created the main product website. Worked closely with backend developer and designer.",
                         },
                         {
+                            top: true,
                             responsibility:
                                 "Solved Git conflicts, reviewed PRs, fixed bugs.",
                         },

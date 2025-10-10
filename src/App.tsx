@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Header } from "./components/Header";
 import { Paragraph } from "./components/Paragraph";
+import { Sample } from "./components/Sample";
 
 import { useGeneralStore } from "./store/general";
 import { cn, handleDownloadPdf } from "./utils";
@@ -7,19 +9,28 @@ import { data } from "./utils/data";
 
 export const App = () => {
     const { themeColor } = useGeneralStore();
+    const [sample, setSample] = useState(false);
 
     return (
         <>
-            <button
-                onClick={handleDownloadPdf}
-                className="absolute mt-4 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-            >
-                Скачать PDF
-            </button>
+            <div className="absolute top-4 left-4 flex flex-col gap-y-4">
+                <button
+                    onClick={handleDownloadPdf}
+                    className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 cursor-pointer duration-300"
+                >
+                    Download PDF
+                </button>
+                <button
+                    onClick={() => setSample(!sample)}
+                    className="px-4 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 cursor-pointer duration-300"
+                >
+                    Show A4 size
+                </button>
+            </div>
 
             <div
                 id="pdf-content"
-                className="a4-page pb-1 mx-auto bg-[var(--theme-color)]"
+                className="a4-page pb-1 bg-[var(--theme-color)]"
                 style={{ "--theme-color": themeColor } as React.CSSProperties}
             >
                 <Header header={data.header} />
@@ -40,6 +51,7 @@ export const App = () => {
                     })}
                 </section>
             </div>
+            {sample && <Sample />}
         </>
     );
 };
