@@ -1,6 +1,8 @@
 import userPhoto from "../assets/my-photo.png";
+import { ParagraphId } from "../enums";
+import type { IResumeData } from "../types";
 
-export const data = {
+export const data: IResumeData = {
     header: {
         name: "Oleksii Skrebtsov",
         jobTitle: "Frontend developer",
@@ -9,19 +11,19 @@ export const data = {
     },
     paragraphs: [
         {
-            id: "summary",
+            id: ParagraphId.SUMMARY,
             title: "SUMMARY",
             description:
                 "Frontend developer with 4 more years of experience working with React and Next.js. I build responsive and user-friendly web applications. I like working in a team and always focus on results. Looking for a position in a product company where my skills can help the business grow.",
         },
         {
-            id: "skills",
+            id: ParagraphId.SKILLS,
             title: "SKILLS",
             description:
                 "React, Next, Hooks, Typescript, HTML, Webpack, Vite, \nCSS/SCSS, ClassNames, Tailwind, Styled Component, Shadcn, \nRedux Toolkit, Redux+Thunk, Mobx, Zustand, TanStack Query, \nGit, Npm/Yarn, Postman, Jira, GitHub, GitLab, Bitbucket, \nRestAPI, Webpack/Vite, Firebase Messaging",
         },
         {
-            id: "experience",
+            id: ParagraphId.EXPERIENCE,
             title: "EXPERIENCE",
             description: [
                 {
@@ -86,25 +88,25 @@ export const data = {
             ],
         },
         {
-            id: "education",
+            id: ParagraphId.EDUCATION,
             title: "EDUCATION",
             description:
                 "Master’s Degree, Zaporizhzhia National Technical University \nMajor: Transport Technologies (2013–2019)",
         },
         {
-            id: "languages",
+            id: ParagraphId.LANGUAGES,
             title: "LANGUAGES",
             description:
                 "Ukrainian: Native \nRussian: Native \nEnglish: Intermediate",
         },
         {
-            id: "about",
+            id: ParagraphId.ABOUT,
             title: "ABOUT ME",
             description:
                 "Frontend developer with 4 years of experience. I enjoy building clean and modern interfaces. I believe teamwork, attention to detail, and a willingness to learn are key to a great project. In my free time, I do powerlifting, play guitar, and spend time with family and friends.",
         },
         {
-            id: "contacts",
+            id: ParagraphId.CONTACTS,
             title: "CONTACTS",
             description: [
                 {
