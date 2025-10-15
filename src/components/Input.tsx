@@ -23,9 +23,7 @@ export const Input = memo(({ initialValue, onSave, renderDisplay }: Props) => {
     };
 
     return (
-        <div
-            style={{ "--theme-color": themeColor } as React.CSSProperties}
-        >
+        <div style={{ "--theme-color": themeColor } as React.CSSProperties}>
             {editing ? (
                 <div className="flex flex-col gap-2 w-2/3 mx-auto">
                     <input

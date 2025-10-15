@@ -1,4 +1,3 @@
-import userPhoto from "../assets/my-photo.png";
 import { ParagraphId } from "../enums";
 import type { IResumeData } from "../types";
 
@@ -7,7 +6,7 @@ export const data: IResumeData = {
         name: "Oleksii Skrebtsov",
         jobTitle: "Frontend developer",
         clarification: "(React, Next)",
-        userPhoto,
+        userPhoto: "",
     },
     paragraphs: [
         {

@@ -1,9 +1,10 @@
 import { useGeneralStore } from "../store/general";
 import { Input } from "./Input";
+import { PhotoDownload } from "./PhotoDownload";
 
 export const Header = () => {
     const { data, setName, setJobTitle, setClarification } = useGeneralStore();
-    const { name, jobTitle, clarification, userPhoto } = data.header;
+    const { name, jobTitle, clarification } = data.header;
 
     return (
         <section className="flex justify-around items-center p-6 gap-x-4">
@@ -25,19 +26,21 @@ export const Header = () => {
                             </span>
                         )}
                     />
-                    {clarification && <Input
-                        initialValue={clarification}
-                        onSave={setClarification}
-                        renderDisplay={(clarification) => (
-                            <span className="text-xl font-semibold mt-6">
-                                {clarification}
-                            </span>
-                        )}
-                    />}
+                    {clarification && (
+                        <Input
+                            initialValue={clarification}
+                            onSave={setClarification}
+                            renderDisplay={(clarification) => (
+                                <span className="text-xl font-semibold mt-6">
+                                    {clarification}
+                                </span>
+                            )}
+                        />
+                    )}
                 </div>
             </div>
             <div className="basis-1/3">
-                <img src={userPhoto} alt="user" className="rounded-full h-30" />
+                <PhotoDownload />
             </div>
         </section>
     );
