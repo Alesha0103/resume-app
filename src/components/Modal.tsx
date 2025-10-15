@@ -34,7 +34,7 @@ export const Modal = ({ isOpen, children, closeModal }: Props) => {
 
     return ReactDOM.createPortal(
         <div className="fixed inset-0 flex items-center justify-center bg-black/50">
-            <div className="w-xl h-2/3 bg-white rounded-xl p-4" ref={modalRef}>
+            <div className="w-xl h-fit bg-white rounded-xl p-4" ref={modalRef}>
                 {children}
             </div>
         </div>,

@@ -1,6 +1,6 @@
 import { useGeneralStore } from "../store/general";
 import { Input } from "./Input";
-import { PhotoDownload } from "./PhotoDownload";
+import { ImageDownload } from "./ImageDownload";
 
 export const Header = () => {
     const { data, setName, setJobTitle, setClarification } = useGeneralStore();
@@ -40,7 +40,7 @@ export const Header = () => {
                 </div>
             </div>
             <div className="basis-1/3">
-                <PhotoDownload />
+                <ImageDownload photosrc={data.header.userPhoto} />
             </div>
         </section>
     );

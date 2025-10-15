@@ -10,6 +10,7 @@ interface State {
     setName: (name: string) => void;
     setJobTitle: (jobTitle: string) => void;
     setClarification: (clarification: string) => void;
+    setUserPhoto: (photo: string) => void;
 }
 
 export const useGeneralStore = create<State>()(
@@ -42,6 +43,14 @@ export const useGeneralStore = create<State>()(
                     data: {
                         ...state.data,
                         header: { ...state.data.header, clarification },
+                    },
+                }));
+            },
+            setUserPhoto: (photo: string) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        header: { ...state.data.header, userPhoto: photo },
                     },
                 }));
             },
