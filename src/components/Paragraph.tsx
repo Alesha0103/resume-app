@@ -5,6 +5,7 @@ import { useGeneralStore } from "../store/general";
 import { Contacts } from "./Contacts";
 import type { IContact, IExperience, IParagraph } from "../types";
 import { Experience } from "./Experience";
+import { Input } from "./Input";
 
 interface Props {
     paragraph: IParagraph;
@@ -17,7 +18,7 @@ export const Paragraph: FC<Props> = ({
     sectionClassName,
     isDivider,
 }) => {
-    const { themeColor } = useGeneralStore();
+    const { setParagraphTitle } = useGeneralStore();
 
     const renderDescription = useMemo(() => {
         if (paragraph.id === "contacts")
@@ -40,14 +41,16 @@ export const Paragraph: FC<Props> = ({
     return (
         <div className={cn("p-page", sectionClassName)}>
             <div className="flex gap-x-2">
-                <h3
-                    className="font-semibold flex-1/5 text-left text-xs text-[var(--theme-color)]"
-                    style={
-                        { "--theme-color": themeColor } as React.CSSProperties
-                    }
-                >
-                    {paragraph?.title}
-                </h3>
+                <Input
+                    outerClassName="flex-1/5 text-xs"
+                    initialValue={paragraph?.title}
+                    onSave={setParagraphTitle}
+                    renderDisplay={(text) => (
+                        <h3 className="font-semibold p-1 border border-transparent text-left text-xs text-[var(--theme-color)]">
+                            {text}
+                        </h3>
+                    )}
+                />
                 {renderDescription}
             </div>
             {isDivider && <Divider />}

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { IResumeData } from "../types";
 import { data } from "../utils/data";
+import type { ParagraphId } from "../enums";
 
 interface State {
     themeColor: string;
@@ -11,6 +12,13 @@ interface State {
     setJobTitle: (jobTitle: string) => void;
     setClarification: (clarification: string) => void;
     setUserPhoto: (photo: string) => void;
+    setParagraphTitle: ({
+        id,
+        title,
+    }: {
+        id: ParagraphId;
+        title: string;
+    }) => void;
 }
 
 export const useGeneralStore = create<State>()(
@@ -51,6 +59,24 @@ export const useGeneralStore = create<State>()(
                     data: {
                         ...state.data,
                         header: { ...state.data.header, userPhoto: photo },
+                    },
+                }));
+            },
+            setParagraphTitle: ({
+                id,
+                title,
+            }: {
+                id: ParagraphId;
+                title: string;
+            }) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        paragraphs: state.data.paragraphs.map((paragraph) =>
+                            paragraph.id === id
+                                ? { ...paragraph, title }
+                                : paragraph
+                        ),
                     },
                 }));
             },
