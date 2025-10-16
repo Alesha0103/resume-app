@@ -6,6 +6,7 @@ import { Contacts } from "./Contacts";
 import type { IContact, IExperience, IParagraph } from "../types";
 import { Experience } from "./Experience";
 import { Input } from "./Input";
+import { TextArea } from "./TextArea";
 
 interface Props {
     paragraph: IParagraph;
@@ -32,9 +33,15 @@ export const Paragraph: FC<Props> = ({
                 />
             );
         return (
-            <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
-                {paragraph?.description as string}
-            </div>
+            <TextArea
+                outerClassName="flex-4/5"
+                initialValue={paragraph?.description as string}
+                renderDisplay={(text) => (
+                    <div className="pt-1 font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
+                        {text}
+                    </div>
+                )}
+            />
         );
     }, [paragraph]);
 

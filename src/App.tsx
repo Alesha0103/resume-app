@@ -61,7 +61,7 @@ export const App = () => {
                                 key={p.id}
                                 paragraph={p}
                                 sectionClassName={cn(
-                                    idx === 0 && "pt-10",
+                                    idx === 0 && "pt-9",
                                     idx === data.paragraphs.length - 1 &&
                                         "pb-10"
                                 )}
