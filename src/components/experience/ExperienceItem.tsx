@@ -1,15 +1,15 @@
 import type { IExperience } from "../../types";
 
 interface Props {
-    experience: IExperience;
+    job: IExperience;
 }
 
-export const ExperienceItem = ({ experience }: Props) => {
+export const ExperienceItem = ({ job }: Props) => {
     const formatResponsibilities = (
         text: string,
         responsibilityOnly?: boolean
     ) => {
-        if (responsibilityOnly) return text;
+        if (responsibilityOnly) return <p>{text}</p>;
 
         const textResult = text.trim().split(". ");
         return textResult.map((result, idx) => {
@@ -26,10 +26,10 @@ export const ExperienceItem = ({ experience }: Props) => {
     };
     return (
         <div>
-            <h3 className="font-bold">{experience.companyName}</h3>
-            <span className="text-[10px]">{experience.workDuration}</span>
+            <h3 className="font-bold">{job.companyName}</h3>
+            <span className="text-[10px]">{job.workDuration}</span>
             <ul className="py-1">
-                {experience.responsibilities.map((r, idx) => {
+                {job.responsibilities.map((r, idx) => {
                     if (
                         !r.projectName &&
                         !r.projectDuration &&

@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import Cropper from "react-easy-crop";
 import { getCroppedImg } from "../../utils";
 import { useGeneralStore } from "../../store/general";
@@ -16,28 +16,25 @@ export const CropImage = ({ imageSrc, onSave, onCancel }: Props) => {
 
     const { themeColor } = useGeneralStore();
 
-    const onCropComplete = useCallback(
-        (
-            _: { x: number; y: number; width: number; height: number },
-            croppedAreaPixels: {
-                x: number;
-                y: number;
-                width: number;
-                height: number;
-            }
-        ) => {
-            setCroppedAreaPixels(croppedAreaPixels);
-        },
-        [imageSrc]
-    );
+    const onCropComplete = (
+        _: { x: number; y: number; width: number; height: number },
+        croppedAreaPixels: {
+            x: number;
+            y: number;
+            width: number;
+            height: number;
+        }
+    ) => {
+        setCroppedAreaPixels(croppedAreaPixels);
+    };
 
-    const handleSave = useCallback(async () => {
+    const handleSave = async () => {
         if (!imageSrc || !croppedAreaPixels) return;
 
         const croppedImage = await getCroppedImg(imageSrc, croppedAreaPixels);
 
         onSave?.(croppedImage);
-    }, [imageSrc, croppedAreaPixels]);
+    };
 
     return (
         <div

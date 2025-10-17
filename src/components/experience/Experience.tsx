@@ -1,4 +1,4 @@
-import { useCallback, useState, type FC } from "react";
+import { useState, type FC } from "react";
 import type { IExperience } from "../../types";
 import { ExperienceItem } from "./ExperienceItem";
 import { EditExperience } from "./EditExperience";
@@ -10,34 +10,31 @@ interface Props {
 export const Experience: FC<Props> = ({ description }) => {
     const [editing, setEditing] = useState(false);
 
-    const openEditing = useCallback(() => {
+    const openEditing = () => {
         setEditing(true);
-    }, []);
+    };
 
-    const saveChanges = useCallback(() => {
+    const saveChanges = () => {
         setEditing(false);
-    }, []);
+    };
 
-    const cancelChanges = useCallback(() => {
+    const cancelChanges = () => {
         setEditing(false);
-    }, []);
+    };
 
     return (
         <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
             {editing ? (
                 <EditExperience
-                    experience={description}
+                    jobs={description}
                     saveChanges={saveChanges}
                     cancelChanges={cancelChanges}
                 />
             ) : (
                 <div className="cursor-pointer" onClick={openEditing}>
-                    {description.map((exp: IExperience) => {
+                    {description.map((job: IExperience) => {
                         return (
-                            <ExperienceItem
-                                key={exp.companyName}
-                                experience={exp}
-                            />
+                            <ExperienceItem key={job.companyName} job={job} />
                         );
                     })}
                 </div>
