@@ -1,6 +1,6 @@
 import { type FC } from "react";
-import { useGeneralStore } from "../store/general";
-import type { IContact } from "../types";
+import { useGeneralStore } from "../../store/general";
+import type { IContact } from "../../types";
 
 interface Props {
     description: IContact[];

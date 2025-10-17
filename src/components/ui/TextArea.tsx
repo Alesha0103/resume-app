@@ -1,6 +1,7 @@
-import { memo, useEffect, useRef, useState } from "react";
-import { useGeneralStore } from "../store/general";
-import { cn } from "../utils";
+import { memo, useRef, useState } from "react";
+import { useGeneralStore } from "../../store/general";
+import { cn } from "../../utils";
+import { useClickOutside } from "../../hooks/useClickOutside";
 
 interface Props {
     initialValue: string;
@@ -15,6 +16,8 @@ export const TextArea = memo(
         const [text, setText] = useState(initialValue);
         const [editing, setEditing] = useState(!initialValue);
 
+        useClickOutside(formRef, editing, () => setEditing(false));
+
         const { themeColor } = useGeneralStore();
 
         const handleSave = () => {
@@ -24,24 +27,6 @@ export const TextArea = memo(
             if (!initialValue) return;
             setEditing(false);
         };
-
-        useEffect(() => {
-            if (!editing) return;
-
-            const handleClickOutside = (e: MouseEvent) => {
-                if (
-                    formRef.current &&
-                    !formRef.current.contains(e.target as Node)
-                ) {
-                    setEditing(false);
-                }
-            };
-
-            document.addEventListener("mousedown", handleClickOutside);
-            return () => {
-                document.removeEventListener("mousedown", handleClickOutside);
-            };
-        }, [editing, setEditing]);
 
         return (
             <div
@@ -53,18 +38,18 @@ export const TextArea = memo(
                         <textarea
                             value={text}
                             onChange={(e) => setText(e.target.value)}
-                            className="text-xs border border-gray-300 rounded p-2 w-full min-h-32 focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
+                            className="text-xs border border-gray-300 rounded p-2 w-full min-h-32 focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
                         />
                         <div className="flex gap-2">
                             <button
                                 onClick={handleSave}
-                                className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 duration-300 cursor-pointer"
+                                className="w-fit px-1.5 py-1 bg-green-600 text-white !text-xs rounded hover:bg-green-700 duration-300 cursor-pointer"
                             >
                                 Save
                             </button>
                             <button
                                 onClick={handleCancel}
-                                className="px-4 py-2 bg-gray-400 text-white rounded hover:bg-gray-500 duration-300 cursor-pointer disabled:pointer-events-none"
+                                className="w-fit px-1.5 py-1 bg-gray-400 text-white !text-xs rounded hover:bg-gray-500 duration-300 cursor-pointer disabled:pointer-events-none"
                                 disabled={!initialValue}
                             >
                                 Cancel

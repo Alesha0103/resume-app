@@ -15,7 +15,6 @@ export const Sample = () => {
             const heightPx = elementPDF.getBoundingClientRect().height;
             const dpi = 96;
             const heightMm = (heightPx * 25.4) / dpi;
-            console.log(`Высота в мм: ${heightMm}`);
             setTotalPages(Math.ceil(heightMm / PAGE_HEIGHT_MM));
             setVisible(true);
         }

@@ -1,6 +1,7 @@
-import { memo, useEffect, useRef, useState } from "react";
-import { useGeneralStore } from "../store/general";
-import { cn } from "../utils";
+import { memo, useRef, useState } from "react";
+import { useGeneralStore } from "../../store/general";
+import { cn } from "../../utils";
+import { useClickOutside } from "../../hooks/useClickOutside";
 
 interface Props {
     initialValue: string;
@@ -16,6 +17,8 @@ export const Input = memo(
         const [text, setText] = useState(initialValue);
         const [editing, setEditing] = useState(!initialValue);
 
+        useClickOutside(formRef, editing, () => setEditing(false));
+
         const { themeColor } = useGeneralStore();
 
         const handleSave = () => {
@@ -26,24 +29,6 @@ export const Input = memo(
             if (!initialValue) return;
             setEditing(false);
         };
-
-        useEffect(() => {
-            if (!editing) return;
-
-            const handleClickOutside = (e: MouseEvent) => {
-                if (
-                    formRef.current &&
-                    !formRef.current.contains(e.target as Node)
-                ) {
-                    setEditing(false);
-                }
-            };
-
-            document.addEventListener("mousedown", handleClickOutside);
-            return () => {
-                document.removeEventListener("mousedown", handleClickOutside);
-            };
-        }, [editing, setEditing]);
 
         return (
             <div
@@ -56,7 +41,7 @@ export const Input = memo(
                             id={initialValue}
                             value={text}
                             onChange={(e) => setText(e.target.value)}
-                            className="border border-gray-300 bg-white rounded p-1 w-full focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)] text-[var(--theme-color)] font-semibold"
+                            className="border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)] text-[var(--theme-color)] font-semibold"
                         />
                         <div className="flex gap-2">
                             <button

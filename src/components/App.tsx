@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { Header } from "./components/Header";
-import { Paragraph } from "./components/Paragraph";
-import { Sample } from "./components/Sample";
+import { Paragraph } from "./ui/Paragraph";
+import { Sample } from "./ui/Sample";
 
-import { useGeneralStore } from "./store/general";
-import { cn, handleDownloadPdf } from "./utils";
+import { useGeneralStore } from "../store/general";
+import { cn, handleDownloadPdf } from "../utils";
+import { Header } from "./header/Header";
 
 export const App = () => {
     const { data, themeColor } = useGeneralStore();
@@ -34,27 +34,6 @@ export const App = () => {
             >
                 <Header />
                 <section className="bg-white ml-0.5 mr-0.5">
-                    {/* <div className={cn("p-page py-10")}>
-                        <div className="flex gap-x-2">
-                            <h3
-                                className="font-semibold flex-1/5 text-left text-xs text-[var(--theme-color)]"
-                                style={
-                                    {
-                                        "--theme-color": themeColor,
-                                    } as React.CSSProperties
-                                }
-                            >
-                                {data.paragraphs[0].title}
-                            </h3>
-                            <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
-                                <TextArea
-                                    // initialValue={data.paragraphs[0].description as string}
-                                    initialValue=""
-                                />
-                            </div>
-                        </div>
-                    </div> */}
-
                     {data.paragraphs.map((p, idx) => {
                         return (
                             <Paragraph

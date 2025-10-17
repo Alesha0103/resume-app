@@ -1,10 +1,10 @@
 import { useMemo, type FC } from "react";
 import { Divider } from "./Divider";
-import { cn } from "../utils";
-import { useGeneralStore } from "../store/general";
+import { cn } from "../../utils";
+import { useGeneralStore } from "../../store/general";
 import { Contacts } from "./Contacts";
-import type { IContact, IExperience, IParagraph } from "../types";
-import { Experience } from "./Experience";
+import type { IContact, IExperience, IParagraph } from "../../types";
+import { Experience } from "../experience/Experience";
 import { Input } from "./Input";
 import { TextArea } from "./TextArea";
 
@@ -29,7 +29,7 @@ export const Paragraph: FC<Props> = ({
         if (paragraph.id === "experience")
             return (
                 <Experience
-                    experience={paragraph.description as IExperience[]}
+                    description={paragraph.description as IExperience[]}
                 />
             );
         return (

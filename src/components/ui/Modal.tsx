@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import ReactDOM from "react-dom";
+import { useClickOutside } from "../../hooks/useClickOutside";
 
 interface Props {
     isOpen: boolean;
@@ -12,23 +13,7 @@ export const Modal = ({ isOpen, children, closeModal }: Props) => {
 
     const portalElement = document.getElementById("portal");
 
-    useEffect(() => {
-        if (!isOpen) return;
-
-        const handleClickOutside = (e: MouseEvent) => {
-            if (
-                modalRef.current &&
-                !modalRef.current.contains(e.target as Node)
-            ) {
-                closeModal();
-            }
-        };
-
-        document.addEventListener("mousedown", handleClickOutside);
-        return () => {
-            document.removeEventListener("mousedown", handleClickOutside);
-        };
-    }, [isOpen, closeModal]);
+    useClickOutside(modalRef, isOpen, closeModal);
 
     if (!portalElement || !isOpen) return null;
 

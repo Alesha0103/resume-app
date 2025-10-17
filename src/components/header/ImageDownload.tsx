@@ -1,8 +1,8 @@
 import { useRef } from "react";
-import UserPlaceholder from "../assets/user-placeholder.jpg";
-import { useModal } from "../hooks/useModal";
-import { CropImage } from "./CropImage";
-import { useGeneralStore } from "../store/general";
+import { useModal } from "../../hooks/useModal";
+import { useGeneralStore } from "../../store/general";
+import { CropImage } from "../ui/CropImage";
+import UserPlaceholder from "../../assets/user-placeholder.jpg";
 
 interface Props {
     photosrc?: string;

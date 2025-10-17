@@ -1,5 +1,5 @@
-import { useGeneralStore } from "../store/general";
-import { Input } from "./Input";
+import { useGeneralStore } from "../../store/general";
+import { Input } from "../ui/Input";
 import { ImageDownload } from "./ImageDownload";
 
 export const Header = () => {

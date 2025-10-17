@@ -1,5 +1,5 @@
 import { useCallback, useState, type FC, type ReactNode } from "react";
-import { Modal } from "../components/Modal";
+import { Modal } from "../components/ui/Modal";
 
 export const useModal = () => {
     const [isOpen, setIsOpen] = useState<boolean>(false);

@@ -1,4 +1,4 @@
-import { useGeneralStore } from "../store/general";
+import { useGeneralStore } from "../../store/general";
 
 export const Divider = () => {
     const { themeColor } = useGeneralStore();

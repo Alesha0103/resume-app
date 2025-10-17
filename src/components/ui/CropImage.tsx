@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import Cropper from "react-easy-crop";
-import { getCroppedImg } from "../utils";
-import { useGeneralStore } from "../store/general";
+import { getCroppedImg } from "../../utils";
+import { useGeneralStore } from "../../store/general";
 
 interface Props {
     imageSrc: string | null;
