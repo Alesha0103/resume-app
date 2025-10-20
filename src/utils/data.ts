@@ -1,5 +1,6 @@
 import { ParagraphId } from "../enums";
 import type { IResumeData } from "../types";
+import { v4 as uuidv4 } from "uuid";
 
 export const data: IResumeData = {
     header: {
@@ -26,64 +27,74 @@ export const data: IResumeData = {
             title: "EXPERIENCE",
             description: [
                 {
+                    id: uuidv4(),
                     companyName: "Freelance",
                     workDuration: "(November 2020 – March 2021)",
                     responsibilities: [
                         {
+                            id: uuidv4(),
                             responsibility:
                                 "Created a responsive widget for advertising.",
                         },
                         {
+                            id: uuidv4(),
                             responsibility:
                                 "Built a website for a tourism company in Ukraine: layout, responsive design, booking form setup.",
                         },
                     ],
                 },
-                // {
-                //     companyName: "React trainee / Computools",
-                //     workDuration: "(May 2021 – July 2021)",
-                //     responsibilities: [
-                //         {
-                //             responsibility:
-                //                 "Developed frontend part of an online store. Weekly calls with a mentor and code reviews",
-                //         },
-                //     ],
-                // },
-                // {
-                //     companyName: "React developer / Computools",
-                //     workDuration: "(July 2021 – August 2025)",
-                //     responsibilities: [
-                //         {
-                //             projectName: "WebWallet",
-                //             projectDuration: "(October 2021 – June 2024)",
-                //             responsibility:
-                //                 "Developed a payment web application. Solved Git conflicts, reviewed pull requests, fixed bugs in the app and on client websites.",
-                //         },
-                //         {
-                //             projectName: "InternalAuth",
-                //             projectDuration: "(June 2024)",
-                //             responsibility:
-                //                 "developed an authentication for an existing client site.",
-                //         },
-                //         {
-                //             projectName: "BookingRoom",
-                //             projectDuration: "(September 2024 – October 2024)",
-                //             responsibility:
-                //                 "Developed the booking section of a hotel site. Implemented a calendar for room availability, room info pages, booking and payment forms.",
-                //         },
-                //         {
-                //             projectName: "WiseDepth",
-                //             projectDuration: "(October 2024 – August 2025)",
-                //             responsibility:
-                //                 "Developed an admin panel for managing users, admins, product cards, and payment tables. Created the main product website. Worked closely with backend developer and designer.",
-                //         },
-                //         {
-                //             top: true,
-                //             responsibility:
-                //                 "Solved Git conflicts, reviewed PRs, fixed bugs.",
-                //         },
-                //     ],
-                // },
+                {
+                    id: uuidv4(),
+                    companyName: "React trainee / Computools",
+                    workDuration: "(May 2021 – July 2021)",
+                    responsibilities: [
+                        {
+                            id: uuidv4(),
+                            responsibility:
+                                "Developed frontend part of an online store. Weekly calls with a mentor and code reviews",
+                        },
+                    ],
+                },
+                {
+                    id: uuidv4(),
+                    companyName: "React developer / Computools",
+                    workDuration: "(July 2021 – August 2025)",
+                    responsibilities: [
+                        {
+                            id: uuidv4(),
+                            projectName: "WebWallet",
+                            projectDuration: "(October 2021 – June 2024)",
+                            responsibility:
+                                "Developed a payment web application. Solved Git conflicts, reviewed pull requests, fixed bugs in the app and on client websites.",
+                        },
+                        {
+                            id: uuidv4(),
+                            projectName: "InternalAuth",
+                            projectDuration: "(June 2024)",
+                            responsibility:
+                                "developed an authentication for an existing client site.",
+                        },
+                        {
+                            id: uuidv4(),
+                            projectName: "BookingRoom",
+                            projectDuration: "(September 2024 – October 2024)",
+                            responsibility:
+                                "Developed the booking section of a hotel site. Implemented a calendar for room availability, room info pages, booking and payment forms.",
+                        },
+                        {
+                            id: uuidv4(),
+                            projectName: "WiseDepth",
+                            projectDuration: "(October 2024 – August 2025)",
+                            responsibility:
+                                "Developed an admin panel for managing users, admins, product cards, and payment tables. Created the main product website. Worked closely with backend developer and designer.",
+                        },
+                        {
+                            id: uuidv4(),
+                            responsibility:
+                                "Solved Git conflicts, reviewed PRs, fixed bugs.",
+                        },
+                    ],
+                },
             ],
         },
         {

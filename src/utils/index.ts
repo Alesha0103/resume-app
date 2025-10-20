@@ -1,10 +1,20 @@
 import { clsx, type ClassValue } from "clsx";
 import html2pdf from "html2pdf.js";
 import { twMerge } from "tailwind-merge";
+import type { IProject } from "../types";
+
+export const INDEX_SHIFT = 1;
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
 }
+
+export const DEFAULT_PROJECT: IProject = {
+    id: "",
+    projectName: "",
+    projectDuration: "",
+    responsibility: "",
+};
 
 export const handleDownloadPdf = () => {
     const element = document.getElementById("pdf-content");

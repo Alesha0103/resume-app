@@ -1,14 +1,8 @@
 import { useRef, useState } from "react";
 import type { IExperience } from "../../types";
 import { EditedItem } from "./EditedItem";
-import { AddJobForm } from "../ui/AddJobForm";
+import { AddJob } from "../ui/AddJob";
 import { useClickOutside } from "../../hooks/useClickOutside";
-
-const emptyExperience: IExperience = {
-    companyName: "",
-    workDuration: "",
-    responsibilities: [],
-};
 
 interface Props {
     jobs: IExperience[];
@@ -17,25 +11,27 @@ interface Props {
 }
 
 export const EditExperience = ({ jobs, saveChanges, cancelChanges }: Props) => {
-    const formRef = useRef<HTMLDivElement | null>(null);
+    const formRef = useRef<HTMLFormElement | null>(null);
     const [adding, setAdding] = useState(false);
 
     useClickOutside(formRef, adding, () => setAdding(false));
 
     return (
         <div>
-            {jobs.map((job) => {
-                return <EditedItem item={job} key={job.companyName} />;
-            })}
             {adding ? (
-                <AddJobForm ref={formRef} />
+                <AddJob ref={formRef} handleCancel={() => setAdding(false)} />
             ) : (
-                <button
-                    className="mt-2 text-slate-500 border border-gray-200 rounded-xl text-xs p-1 w-full cursor-pointer hover:bg-gray-200 duration-300"
-                    onClick={() => setAdding(true)}
-                >
-                    Add one more job
-                </button>
+                <>
+                    {jobs.map((job) => {
+                        return <EditedItem item={job} key={job.companyName} />;
+                    })}
+                    <button
+                        className="mt-2 text-slate-500 border border-gray-200 rounded-xl text-xs p-1 w-full cursor-pointer hover:bg-gray-200 duration-300"
+                        onClick={() => setAdding(true)}
+                    >
+                        Add one more job
+                    </button>
+                </>
             )}
 
             <div className="flex gap-2 mt-2">

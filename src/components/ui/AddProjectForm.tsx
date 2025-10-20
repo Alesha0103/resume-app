@@ -1,10 +1,21 @@
-import { Check, X } from "lucide-react";
-import { forwardRef, useState } from "react";
-import { cn } from "../../utils";
+import { Plus, X } from "lucide-react";
+import { useState } from "react";
+import { cn, INDEX_SHIFT } from "../../utils";
+import type { IProject } from "../../types";
 
-const INDEX_SHIFT = 1;
+interface Props {
+    project: IProject;
+    removeIsDisabled: boolean;
+    addProject: () => void;
+    removeProject: () => void;
+}
 
-export const AddJobForm = forwardRef<HTMLDivElement>((_, ref) => {
+export const AddProjectForm = ({
+    project,
+    removeIsDisabled,
+    addProject,
+    removeProject,
+}: Props) => {
     const [responsibilityIds, setResponsibilityIds] = useState([0]);
 
     const addResponsibility = () => {
@@ -14,7 +25,7 @@ export const AddJobForm = forwardRef<HTMLDivElement>((_, ref) => {
                 : 0;
         setResponsibilityIds([...responsibilityIds, nextId]);
     };
-    const handleRemove = (idToRemove: number) => {
+    const removeResponsibility = (idToRemove: number) => {
         if (responsibilityIds.length === INDEX_SHIFT) return;
         setResponsibilityIds(
             responsibilityIds.filter((id) => id !== idToRemove)
@@ -22,24 +33,34 @@ export const AddJobForm = forwardRef<HTMLDivElement>((_, ref) => {
     };
 
     return (
-        <div className="flex flex-col gap-y-2 mt-4" ref={ref}>
-            <h3 className="self-center italic font-semibold text-gray-500">
-                Company Info
-            </h3>
-            <div className="flex gap-x-2">
-                <input
-                    placeholder="Enter company and job title..."
-                    className="truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
-                />
-                <input
-                    placeholder="Enter work duration..."
-                    className="truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
-                />
+        <>
+            <div className="relative flex items-center justify-center">
+                <h3 className="text-center italic font-semibold text-gray-500">
+                    Project Info
+                </h3>
+                <div className="absolute right-1/4 flex items-center gap-x-1">
+                    <button
+                        type="button"
+                        className="w-fit p-0.5 !text-xs text-white rounded hover:bg-green-600 duration-300 cursor-pointer group"
+                        onClick={addProject}
+                    >
+                        <Plus className="w-4 h-4 text-green-600 group-hover:text-white transition-colors duration-300" />
+                    </button>
+                    <button
+                        type="button"
+                        className="w-fit p-1 !text-xs rounded hover:bg-red-600 duration-300 cursor-pointer group disabled:pointer-events-none"
+                        onClick={removeProject}
+                        disabled={removeIsDisabled}
+                    >
+                        <X
+                            className={cn(
+                                "w-4 h-4 text-red-600 group-hover:text-white transition-colors duration-300",
+                                removeIsDisabled && "text-gray-500"
+                            )}
+                        />
+                    </button>
+                </div>
             </div>
-
-            <h3 className="self-center italic font-semibold text-gray-500">
-                Project Info
-            </h3>
             <div className="flex gap-2">
                 <input
                     placeholder="Enter project name..."
@@ -57,8 +78,9 @@ export const AddJobForm = forwardRef<HTMLDivElement>((_, ref) => {
                         className="flex-1 w-full truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
                     />
                     <button
+                        type="button"
                         className="w-fit p-1 !text-xs rounded hover:bg-red-600 duration-300 cursor-pointer group disabled:pointer-events-none"
-                        onClick={() => handleRemove(id)}
+                        onClick={() => removeResponsibility(id)}
                         disabled={responsibilityIds.length === INDEX_SHIFT}
                     >
                         <X
@@ -73,20 +95,12 @@ export const AddJobForm = forwardRef<HTMLDivElement>((_, ref) => {
             ))}
 
             <button
+                type="button"
                 className="text-gray-500 border border-gray-200 rounded-xl text-xs p-1 w-full cursor-pointer hover:bg-gray-200 duration-300"
                 onClick={addResponsibility}
             >
                 Add responsibility
             </button>
-
-            <div className="flex gap-2 mt-2 self-end">
-                <button className="w-fit p-0.5 !text-xs text-white rounded hover:bg-green-600 duration-300 cursor-pointer group">
-                    <Check className="text-green-600 group-hover:text-white transition-colors duration-300" />
-                </button>
-                <button className="w-fit p-0.5 !text-xs text-white rounded hover:bg-yellow-600 duration-300 cursor-pointer disabled:pointer-events-none group">
-                    <X className="text-yellow-600 group-hover:text-white transition-colors duration-300" />
-                </button>
-            </div>
-        </div>
+        </>
     );
-});
+};

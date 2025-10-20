@@ -1,20 +1,17 @@
 import type { ParagraphId } from "../enums";
 
-export interface IContact {
-    resource: string;
-    contact: string;
-}
-
-export interface IResponsibility {
+export interface IProject {
+    id: string;
     projectName?: string;
     projectDuration?: string;
     responsibility: string;
 }
 
 export interface IExperience {
+    id: string;
     companyName: string;
     workDuration: string;
-    responsibilities: IResponsibility[];
+    responsibilities: IProject[];
 }
 
 export interface IHeader {
@@ -29,19 +26,6 @@ export interface IContact {
     contact: string;
 }
 
-export interface IResponsibility {
-    projectName?: string;
-    projectDuration?: string;
-    responsibility: string;
-    top?: boolean;
-}
-
-export interface IExperience {
-    companyName: string;
-    workDuration: string;
-    responsibilities: IResponsibility[];
-}
-
 export interface IParagraph {
     id: ParagraphId;
     title: string;
@@ -51,4 +35,10 @@ export interface IParagraph {
 export interface IResumeData {
     header: IHeader;
     paragraphs: IParagraph[];
+}
+
+export interface AddJobForm {
+    companyName: string;
+    workDuration: string;
+    responsibilities: IProject[];
 }
