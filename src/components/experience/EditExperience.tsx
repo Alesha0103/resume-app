@@ -19,12 +19,19 @@ export const EditExperience = ({ jobs, saveChanges, cancelChanges }: Props) => {
     return (
         <div>
             {adding ? (
-                <AddJob ref={formRef} handleCancel={() => setAdding(false)} />
+                <AddJob ref={formRef} closeEditing={() => setAdding(false)} />
             ) : (
                 <>
-                    {jobs.map((job) => {
-                        return <EditedItem item={job} key={job.companyName} />;
-                    })}
+                    <div className="flex flex-col gap-y-2">
+                        {jobs.map((job, idx) => {
+                            return (
+                                <EditedItem
+                                    item={job}
+                                    key={job.companyName + idx}
+                                />
+                            );
+                        })}
+                    </div>
                     <button
                         className="mt-2 text-slate-500 border border-gray-200 rounded-xl text-xs p-1 w-full cursor-pointer hover:bg-gray-200 duration-300"
                         onClick={() => setAdding(true)}

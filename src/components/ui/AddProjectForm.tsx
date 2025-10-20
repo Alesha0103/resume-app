@@ -1,106 +1,76 @@
-import { Plus, X } from "lucide-react";
-import { useState } from "react";
-import { cn, INDEX_SHIFT } from "../../utils";
-import type { IProject } from "../../types";
+import { Trash } from "lucide-react";
+import { cn } from "../../utils";
+import type { AddJobForm } from "../../types";
+import type { useFormik } from "formik";
 
 interface Props {
-    project: IProject;
+    index: number;
     removeIsDisabled: boolean;
-    addProject: () => void;
+    formik: ReturnType<typeof useFormik<AddJobForm>>;
     removeProject: () => void;
 }
 
 export const AddProjectForm = ({
-    project,
+    index,
+    formik,
     removeIsDisabled,
-    addProject,
     removeProject,
 }: Props) => {
-    const [responsibilityIds, setResponsibilityIds] = useState([0]);
-
-    const addResponsibility = () => {
-        const nextId =
-            responsibilityIds.length > 0
-                ? Math.max(...responsibilityIds) + INDEX_SHIFT
-                : 0;
-        setResponsibilityIds([...responsibilityIds, nextId]);
-    };
-    const removeResponsibility = (idToRemove: number) => {
-        if (responsibilityIds.length === INDEX_SHIFT) return;
-        setResponsibilityIds(
-            responsibilityIds.filter((id) => id !== idToRemove)
-        );
-    };
-
     return (
-        <>
+        <div className="flex flex-col gap-y-2 mb-1">
             <div className="relative flex items-center justify-center">
                 <h3 className="text-center italic font-semibold text-gray-500">
                     Project Info
                 </h3>
-                <div className="absolute right-1/4 flex items-center gap-x-1">
-                    <button
-                        type="button"
-                        className="w-fit p-0.5 !text-xs text-white rounded hover:bg-green-600 duration-300 cursor-pointer group"
-                        onClick={addProject}
-                    >
-                        <Plus className="w-4 h-4 text-green-600 group-hover:text-white transition-colors duration-300" />
-                    </button>
-                    <button
-                        type="button"
-                        className="w-fit p-1 !text-xs rounded hover:bg-red-600 duration-300 cursor-pointer group disabled:pointer-events-none"
-                        onClick={removeProject}
-                        disabled={removeIsDisabled}
-                    >
-                        <X
-                            className={cn(
-                                "w-4 h-4 text-red-600 group-hover:text-white transition-colors duration-300",
-                                removeIsDisabled && "text-gray-500"
-                            )}
-                        />
-                    </button>
-                </div>
+                <button
+                    type="button"
+                    className="absolute right-0 w-fit p-1 !text-xs rounded hover:bg-red-600 duration-300 cursor-pointer group disabled:pointer-events-none"
+                    onClick={removeProject}
+                    disabled={removeIsDisabled}
+                >
+                    <Trash
+                        className={cn(
+                            "w-4 h-4 text-red-600 group-hover:text-white transition-colors duration-300",
+                            removeIsDisabled && "text-gray-500"
+                        )}
+                    />
+                </button>
             </div>
             <div className="flex gap-2">
                 <input
+                    name={`responsibilities[${index}].projectName`}
+                    value={formik.values.responsibilities?.[index].projectName}
+                    onChange={formik.handleChange}
                     placeholder="Enter project name..."
-                    className="truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
+                    className={
+                        "truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
+                    }
                 />
                 <input
+                    name={`responsibilities[${index}].projectDuration`}
+                    value={
+                        formik.values.responsibilities?.[index].projectDuration
+                    }
+                    onChange={formik.handleChange}
                     placeholder="Enter project duration..."
                     className="truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
                 />
             </div>
-            {responsibilityIds.map((id) => (
-                <div key={id} className="flex items-center gap-x-2">
-                    <input
-                        placeholder="Enter your responsibility..."
-                        className="flex-1 w-full truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
-                    />
-                    <button
-                        type="button"
-                        className="w-fit p-1 !text-xs rounded hover:bg-red-600 duration-300 cursor-pointer group disabled:pointer-events-none"
-                        onClick={() => removeResponsibility(id)}
-                        disabled={responsibilityIds.length === INDEX_SHIFT}
-                    >
-                        <X
-                            className={cn(
-                                "w-4 h-4 text-red-600 group-hover:text-white transition-colors duration-300",
-                                responsibilityIds.length === INDEX_SHIFT &&
-                                    "text-gray-500"
-                            )}
-                        />
-                    </button>
-                </div>
-            ))}
-
-            <button
-                type="button"
-                className="text-gray-500 border border-gray-200 rounded-xl text-xs p-1 w-full cursor-pointer hover:bg-gray-200 duration-300"
-                onClick={addResponsibility}
-            >
-                Add responsibility
-            </button>
-        </>
+            <div className="flex items-center gap-x-2">
+                <textarea
+                    name={`responsibilities[${index}].responsibility`}
+                    value={
+                        formik.values.responsibilities?.[index].responsibility
+                    }
+                    onChange={formik.handleChange}
+                    placeholder="Enter your responsibilities..."
+                    className={cn(
+                        "flex-1 w-full min-h-16 max-h-50 truncate text-xs border border-gray-300 bg-white rounded p-1 focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]",
+                        !!formik.errors.responsibilities?.[index] &&
+                            "border-red-500 placeholder:text-red-500"
+                    )}
+                />
+            </div>
+        </div>
     );
 };

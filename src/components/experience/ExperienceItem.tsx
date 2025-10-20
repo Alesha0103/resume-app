@@ -29,7 +29,7 @@ export const ExperienceItem = ({ job }: Props) => {
             <h3 className="font-bold">{job.companyName}</h3>
             <span className="text-[10px]">{job.workDuration}</span>
             <ul className="py-1">
-                {job.responsibilities.map((r, idx) => {
+                {job.responsibilities?.map((r, idx) => {
                     if (
                         !r.projectName &&
                         !r.projectDuration &&

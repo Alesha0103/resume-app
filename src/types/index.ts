@@ -1,4 +1,4 @@
-import type { ParagraphId } from "../enums";
+import { ParagraphId } from "../enums";
 
 export interface IProject {
     id: string;
@@ -40,5 +40,5 @@ export interface IResumeData {
 export interface AddJobForm {
     companyName: string;
     workDuration: string;
-    responsibilities: IProject[];
+    responsibilities: IProject[] | null;
 }

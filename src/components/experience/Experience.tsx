@@ -32,9 +32,12 @@ export const Experience: FC<Props> = ({ description }) => {
                 />
             ) : (
                 <div className="cursor-pointer" onClick={openEditing}>
-                    {description.map((job: IExperience) => {
+                    {description.map((job: IExperience, idx) => {
                         return (
-                            <ExperienceItem key={job.companyName} job={job} />
+                            <ExperienceItem
+                                key={job.companyName + idx}
+                                job={job}
+                            />
                         );
                     })}
                 </div>

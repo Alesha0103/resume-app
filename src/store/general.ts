@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { IResumeData } from "../types";
+import type { IExperience, IResumeData } from "../types";
 import { data } from "../utils/data";
-import type { ParagraphId } from "../enums";
+import { ParagraphId } from "../enums";
+import { v4 as uuidv4 } from "uuid";
 
 interface State {
     themeColor: string;
@@ -19,6 +20,7 @@ interface State {
         id: ParagraphId;
         title: string;
     }) => void;
+    setExperience: (exp: any) => void;
 }
 
 export const useGeneralStore = create<State>()(
@@ -76,6 +78,28 @@ export const useGeneralStore = create<State>()(
                             paragraph.id === id
                                 ? { ...paragraph, title }
                                 : paragraph
+                        ),
+                    },
+                }));
+            },
+            setExperience: (newExperience: IExperience) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        paragraphs: state.data.paragraphs.map(
+                            (paragraph: any) =>
+                                paragraph.id === ParagraphId.EXPERIENCE
+                                    ? {
+                                          ...paragraph,
+                                          description: [
+                                              ...paragraph.description,
+                                              {
+                                                  ...newExperience,
+                                                  id: uuidv4(),
+                                              },
+                                          ],
+                                      }
+                                    : paragraph
                         ),
                     },
                 }));

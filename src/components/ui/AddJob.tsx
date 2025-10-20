@@ -3,36 +3,40 @@ import { forwardRef, useState } from "react";
 import { useFormik } from "formik";
 import type { AddJobForm } from "../../types";
 import { AddProjectForm } from "./AddProjectForm";
-import { DEFAULT_PROJECT, INDEX_SHIFT } from "../../utils";
+import { cn, DEFAULT_PROJECT, INDEX_SHIFT } from "../../utils";
+import { v4 as uuidv4 } from "uuid";
+import { useGeneralStore } from "../../store/general";
 
 interface Props {
-    handleCancel: () => void;
+    closeEditing: () => void;
 }
 
 export const AddJob = forwardRef<HTMLFormElement, Props>(
-    ({ handleCancel }, ref) => {
-        const [projects, setProjects] = useState([DEFAULT_PROJECT]);
+    ({ closeEditing }, ref) => {
+        const [projects, setProjects] = useState([
+            { ...DEFAULT_PROJECT, id: uuidv4() },
+        ]);
 
-        const addProject = () => {
-            setProjects([...projects, DEFAULT_PROJECT]);
-        };
-        const removeProject = (idxToRemove: number) => () => {
-            if (projects.length === INDEX_SHIFT) return;
-            setProjects((prev) => prev.filter((_, idx) => idx !== idxToRemove));
-        };
+        const { setExperience } = useGeneralStore();
 
         const validate = (values: AddJobForm) => {
-            const errors: Record<string, string> = {};
+            const errors: Record<string, string | Array<string>> = {};
             if (!values.companyName) {
-                errors.companyName = "Required";
+                errors.companyName = "Company name is required";
             }
 
             if (!values.workDuration) {
-                errors.workDuration = "Required";
+                errors.workDuration = "Work duration is required";
             }
 
-            if (!values.responsibilities) {
-                errors.responsibilities = "Required";
+            const respErrors = values.responsibilities?.map((r) => {
+                return r.responsibility.trim()
+                    ? ""
+                    : "Responsibility is required";
+            });
+
+            if (respErrors?.find((err) => !!err)) {
+                errors.responsibilities = respErrors;
             }
 
             return errors;
@@ -42,15 +46,33 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
             initialValues: {
                 companyName: "",
                 workDuration: "",
-                responsibilities: [],
+                responsibilities: projects,
             },
             validate,
-            onSubmit: (formValues) => console.log("formValues", formValues),
+            onSubmit: (formValues) => {
+                setExperience(formValues);
+                closeEditing();
+            },
+            validateOnChange: false,
+            validateOnBlur: false,
         });
+
+        const addProject = () => {
+            setProjects([...projects, DEFAULT_PROJECT]);
+            formik.setFieldValue("responsibilities", [
+                ...(formik.values.responsibilities ?? []),
+                { ...DEFAULT_PROJECT, id: uuidv4() },
+            ]);
+        };
+
+        const removeProject = (idxToRemove: number) => () => {
+            if (projects.length === INDEX_SHIFT) return;
+            setProjects((prev) => prev.filter((_, idx) => idx !== idxToRemove));
+        };
 
         return (
             <form
-                className="flex flex-col gap-y-2 mt-4"
+                className="flex flex-col gap-y-2 mt-2"
                 ref={ref}
                 onSubmit={formik.handleSubmit}
             >
@@ -63,28 +85,49 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
                         name="companyName"
                         onChange={formik.handleChange}
                         value={formik.values.companyName}
-                        placeholder="Enter company and job title..."
-                        className="truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
+                        placeholder={
+                            formik.errors.companyName ||
+                            "Enter company and job title..."
+                        }
+                        className={cn(
+                            "truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]",
+                            formik.errors.companyName &&
+                                "border-red-500 placeholder:text-red-500"
+                        )}
                     />
                     <input
                         id="workDuration"
                         name="workDuration"
                         onChange={formik.handleChange}
                         value={formik.values.workDuration}
-                        placeholder="Enter work duration..."
-                        className="truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]"
+                        placeholder={
+                            formik.errors.workDuration ||
+                            "Enter work duration..."
+                        }
+                        className={cn(
+                            "truncate text-xs border border-gray-300 bg-white rounded p-1 w-full focus:border-transparent focus:outline-2 focus:outline-offset-none focus:outline-[var(--theme-color)]",
+                            formik.errors.workDuration &&
+                                "border-red-500 placeholder:text-red-500"
+                        )}
                     />
                 </div>
 
                 {projects.map((p, idx) => (
                     <AddProjectForm
                         key={p.id + idx}
-                        project={p}
+                        index={idx}
+                        formik={formik}
                         removeIsDisabled={projects.length === INDEX_SHIFT}
-                        addProject={addProject}
                         removeProject={removeProject(idx)}
                     />
                 ))}
+                <button
+                    type="button"
+                    className="text-gray-500 border border-gray-200 rounded-xl text-xs p-1 w-full cursor-pointer hover:bg-gray-200 duration-300"
+                    onClick={addProject}
+                >
+                    Add project
+                </button>
 
                 <div className="flex gap-2 mt-2 self-end">
                     <button
@@ -96,7 +139,7 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
                     <button
                         type="button"
                         className="w-fit p-0.5 !text-xs text-white rounded hover:bg-yellow-600 duration-300 cursor-pointer disabled:pointer-events-none group"
-                        onClick={handleCancel}
+                        onClick={closeEditing}
                     >
                         <X className="text-yellow-600 group-hover:text-white transition-colors duration-300" />
                     </button>
