@@ -22,6 +22,7 @@ export interface IHeader {
 }
 
 export interface IContact {
+    id: string;
     resource: string;
     contact: string;
 }
@@ -41,4 +42,15 @@ export interface AddJobForm {
     companyName: string;
     workDuration: string;
     responsibilities: IProject[] | null;
+}
+export interface ContactForm {
+    contacts: IContact[];
+}
+export interface ContactErrors {
+    resourse: string;
+    contact: string;
+}
+
+export interface ValidateContactsErrors {
+    contacts: ContactErrors[];
 }

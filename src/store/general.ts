@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { IExperience, IResumeData } from "../types";
+import type { IContact, IExperience, IResumeData } from "../types";
 import { data } from "../utils/data";
 import { ParagraphId } from "../enums";
 
@@ -22,6 +22,8 @@ interface State {
     setExperience: (exp: IExperience) => void;
     setEditedExperience: (exp: IExperience) => void;
     setDeleteExperience: (id: string) => void;
+    setContacts: (contacts: IContact[]) => void;
+    setParagraph: (id: ParagraphId, description: string) => void;
 }
 
 export const useGeneralStore = create<State>()(
@@ -148,6 +150,30 @@ export const useGeneralStore = create<State>()(
 
                             return paragraph;
                         }),
+                    },
+                }));
+            },
+            setContacts: (newContacts) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        paragraphs: state.data.paragraphs.map((p) =>
+                            p.id === ParagraphId.CONTACTS
+                                ? { ...p, description: newContacts }
+                                : p
+                        ),
+                    },
+                }));
+            },
+            setParagraph: (id: ParagraphId, description: string) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        paragraphs: state.data.paragraphs.map((paragraph) =>
+                            paragraph.id === id
+                                ? { ...paragraph, description }
+                                : paragraph
+                        ),
                     },
                 }));
             },

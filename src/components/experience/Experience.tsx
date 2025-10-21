@@ -18,14 +18,6 @@ export const Experience: FC<Props> = ({ description }) => {
         setEditing(false);
     };
 
-    // TODO: сейчас просто закрывает модалку добавления. Это лишнее поскольку сохранения уже в сторе.
-    // Можно удалить и убрать кнопку Save
-
-    // TODO: создать возможность редактировать И удалять существующие работы (проекты)
-    // исправить PDF сохранение!!!
-
-    // TODO: contacts form сделать!!!
-
     return (
         <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
             {editing ? (

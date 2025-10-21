@@ -1,9 +1,10 @@
 import { useRef, useState } from "react";
 import type { IExperience } from "../../types";
 import { EditedItem } from "./EditedItem";
-import { AddJob } from "../ui/AddJob";
+import { AddJob } from "./AddJob";
 import { ArrowBigLeft } from "lucide-react";
 import { useGeneralStore } from "../../store/general";
+import { INDEX_SHIFT } from "../../utils";
 
 interface Props {
     jobs: IExperience[];
@@ -23,6 +24,7 @@ export const EditExperience = ({ jobs, closeEditing }: Props) => {
     };
 
     const handleDeleteJob = (id: string) => () => {
+        if (jobs.length === INDEX_SHIFT) return;
         setDeleteExperience(id);
     };
 
@@ -41,6 +43,9 @@ export const EditExperience = ({ jobs, closeEditing }: Props) => {
                             return (
                                 <EditedItem
                                     item={job}
+                                    removeIsDisabled={
+                                        jobs.length === INDEX_SHIFT
+                                    }
                                     key={job.companyName + idx}
                                     onEditJob={handleEditJob(job)}
                                     onDeleteJob={handleDeleteJob(job.id)}

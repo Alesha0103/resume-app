@@ -2,7 +2,7 @@ import { useMemo, type FC } from "react";
 import { Divider } from "./Divider";
 import { cn } from "../../utils";
 import { useGeneralStore } from "../../store/general";
-import { Contacts } from "./Contacts";
+import { Contacts } from "../contacts/Contacts";
 import type { IContact, IExperience, IParagraph } from "../../types";
 import { Experience } from "../experience/Experience";
 import { Input } from "./Input";
@@ -34,6 +34,7 @@ export const Paragraph: FC<Props> = ({
             );
         return (
             <TextArea
+                paragraphId={paragraph.id}
                 outerClassName="flex-4/5"
                 initialValue={paragraph?.description as string}
                 renderDisplay={(text) => (

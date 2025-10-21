@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import html2pdf from "html2pdf.js";
 import { twMerge } from "tailwind-merge";
-import type { IProject } from "../types";
+import type { IContact, IProject } from "../types";
 
 export const INDEX_SHIFT = 1;
 
@@ -14,6 +14,12 @@ export const DEFAULT_PROJECT: IProject = {
     projectName: "",
     projectDuration: "",
     responsibility: "",
+};
+
+export const DEFAULT_CONTACT: IContact = {
+    id: "",
+    resource: "",
+    contact: "",
 };
 
 export const handleDownloadPdf = () => {

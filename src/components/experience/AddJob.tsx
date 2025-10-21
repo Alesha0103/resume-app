@@ -1,5 +1,5 @@
 import { Check, X } from "lucide-react";
-import { forwardRef, useState } from "react";
+import { forwardRef } from "react";
 import { useFormik } from "formik";
 import type { AddJobForm, IExperience } from "../../types";
 import { AddProjectForm } from "./AddProjectForm";
@@ -14,12 +14,6 @@ interface Props {
 
 export const AddJob = forwardRef<HTMLFormElement, Props>(
     ({ editedItem, closeEditing }, ref) => {
-        const [projects, setProjects] = useState(
-            editedItem
-                ? editedItem.responsibilities
-                : [{ ...DEFAULT_PROJECT, id: uuidv4() }]
-        );
-
         const { setExperience, setEditedExperience } = useGeneralStore();
 
         const validate = (values: AddJobForm) => {
@@ -49,7 +43,9 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
             initialValues: {
                 companyName: editedItem?.companyName || "",
                 workDuration: editedItem?.workDuration || "",
-                responsibilities: editedItem?.responsibilities || projects,
+                responsibilities: editedItem?.responsibilities || [
+                    { ...DEFAULT_PROJECT, id: uuidv4() },
+                ],
             },
             validate,
             onSubmit: (formValues) => {
@@ -69,7 +65,6 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
         });
 
         const addProject = () => {
-            setProjects([...projects, DEFAULT_PROJECT]);
             formik.setFieldValue("responsibilities", [
                 ...(formik.values.responsibilities ?? []),
                 { ...DEFAULT_PROJECT, id: uuidv4() },
@@ -77,8 +72,13 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
         };
 
         const removeProject = (idxToRemove: number) => () => {
-            if (projects.length === INDEX_SHIFT) return;
-            setProjects((prev) => prev.filter((_, idx) => idx !== idxToRemove));
+            if ((formik.values.responsibilities ?? []).length === INDEX_SHIFT)
+                return;
+
+            const updatedResponsibilities = (
+                formik.values.responsibilities ?? []
+            ).filter((_, idx) => idx !== idxToRemove);
+            formik.setFieldValue("responsibilities", updatedResponsibilities);
         };
 
         return (
@@ -123,12 +123,15 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
                     />
                 </div>
 
-                {projects.map((p, idx) => (
+                {formik.values.responsibilities?.map((p, idx) => (
                     <AddProjectForm
                         key={p.id + idx}
                         index={idx}
                         formik={formik}
-                        removeIsDisabled={projects.length === INDEX_SHIFT}
+                        removeIsDisabled={
+                            formik.values.responsibilities?.length ===
+                            INDEX_SHIFT
+                        }
                         removeProject={removeProject(idx)}
                     />
                 ))}

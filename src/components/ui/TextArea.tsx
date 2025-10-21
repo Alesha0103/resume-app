@@ -2,15 +2,17 @@ import { memo, useRef, useState } from "react";
 import { useGeneralStore } from "../../store/general";
 import { cn } from "../../utils";
 import { useClickOutside } from "../../hooks/useClickOutside";
+import type { ParagraphId } from "../../enums";
 
 interface Props {
+    paragraphId: ParagraphId;
     initialValue: string;
     outerClassName?: string;
     renderDisplay?: (text: string) => React.ReactNode;
 }
 
 export const TextArea = memo(
-    ({ initialValue, outerClassName, renderDisplay }: Props) => {
+    ({ paragraphId, initialValue, outerClassName, renderDisplay }: Props) => {
         const formRef = useRef<HTMLDivElement | null>(null);
 
         const [text, setText] = useState(initialValue);
@@ -18,9 +20,11 @@ export const TextArea = memo(
 
         useClickOutside(formRef, editing, () => setEditing(false));
 
-        const { themeColor } = useGeneralStore();
+        const { themeColor, setParagraph } = useGeneralStore();
 
         const handleSave = () => {
+            if (!text.trim()) return;
+            setParagraph(paragraphId, text);
             setEditing(false);
         };
         const handleCancel = () => {
@@ -43,7 +47,8 @@ export const TextArea = memo(
                         <div className="flex gap-2">
                             <button
                                 onClick={handleSave}
-                                className="w-fit px-1.5 py-1 bg-green-600 text-white !text-xs rounded hover:bg-green-700 duration-300 cursor-pointer"
+                                className="w-fit px-1.5 py-1 bg-green-600 text-white !text-xs rounded hover:bg-green-700 duration-300 cursor-pointer disabled:bg-gray-300"
+                                disabled={!text.trim()}
                             >
                                 Save
                             </button>

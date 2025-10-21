@@ -1,14 +1,21 @@
 import { Pencil, Trash } from "lucide-react";
 import type { IExperience } from "../../types";
 import { useState } from "react";
+import { cn } from "../../utils";
 
 interface Props {
     item: IExperience;
+    removeIsDisabled?: boolean;
     onEditJob: () => void;
     onDeleteJob: () => void;
 }
 
-export const EditedItem = ({ item, onEditJob, onDeleteJob }: Props) => {
+export const EditedItem = ({
+    item,
+    removeIsDisabled,
+    onEditJob,
+    onDeleteJob,
+}: Props) => {
     const [question, setQuestion] = useState(false);
 
     return (
@@ -40,7 +47,7 @@ export const EditedItem = ({ item, onEditJob, onDeleteJob }: Props) => {
                     </div>
                 </div>
             ) : (
-                <div className="flex gap-x-1">
+                <div className="flex gap-x-1 mr-4">
                     <button
                         type="button"
                         onClick={onEditJob}
@@ -51,9 +58,15 @@ export const EditedItem = ({ item, onEditJob, onDeleteJob }: Props) => {
                     <button
                         type="button"
                         onClick={() => setQuestion(true)}
-                        className="w-fit p-1 !text-xs text-white rounded hover:bg-red-600 duration-300 cursor-pointer group"
+                        className="w-fit p-1 !text-xs text-white rounded hover:bg-red-600 duration-300 cursor-pointer group disabled:pointer-events-none"
+                        disabled={removeIsDisabled}
                     >
-                        <Trash className="w-4 h-4 text-red-600 group-hover:text-white transition-colors duration-300" />
+                        <Trash
+                            className={cn(
+                                "w-4 h-4 text-red-600 group-hover:text-white transition-colors duration-300",
+                                removeIsDisabled && "text-gray-500"
+                            )}
+                        />
                     </button>
                 </div>
             )}
