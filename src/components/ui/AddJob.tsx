@@ -1,23 +1,26 @@
 import { Check, X } from "lucide-react";
 import { forwardRef, useState } from "react";
 import { useFormik } from "formik";
-import type { AddJobForm } from "../../types";
+import type { AddJobForm, IExperience } from "../../types";
 import { AddProjectForm } from "./AddProjectForm";
 import { cn, DEFAULT_PROJECT, INDEX_SHIFT } from "../../utils";
 import { v4 as uuidv4 } from "uuid";
 import { useGeneralStore } from "../../store/general";
 
 interface Props {
+    editedItem: IExperience | null;
     closeEditing: () => void;
 }
 
 export const AddJob = forwardRef<HTMLFormElement, Props>(
-    ({ closeEditing }, ref) => {
-        const [projects, setProjects] = useState([
-            { ...DEFAULT_PROJECT, id: uuidv4() },
-        ]);
+    ({ editedItem, closeEditing }, ref) => {
+        const [projects, setProjects] = useState(
+            editedItem
+                ? editedItem.responsibilities
+                : [{ ...DEFAULT_PROJECT, id: uuidv4() }]
+        );
 
-        const { setExperience } = useGeneralStore();
+        const { setExperience, setEditedExperience } = useGeneralStore();
 
         const validate = (values: AddJobForm) => {
             const errors: Record<string, string | Array<string>> = {};
@@ -44,13 +47,21 @@ export const AddJob = forwardRef<HTMLFormElement, Props>(
 
         const formik = useFormik<AddJobForm>({
             initialValues: {
-                companyName: "",
-                workDuration: "",
-                responsibilities: projects,
+                companyName: editedItem?.companyName || "",
+                workDuration: editedItem?.workDuration || "",
+                responsibilities: editedItem?.responsibilities || projects,
             },
             validate,
             onSubmit: (formValues) => {
-                setExperience(formValues);
+                const responsibilities = formValues.responsibilities ?? [];
+                const experienceToSave: IExperience = {
+                    ...formValues,
+                    id: editedItem?.id || uuidv4(),
+                    responsibilities,
+                };
+                editedItem
+                    ? setEditedExperience(experienceToSave)
+                    : setExperience(experienceToSave);
                 closeEditing();
             },
             validateOnChange: false,

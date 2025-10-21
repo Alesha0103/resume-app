@@ -3,7 +3,6 @@ import { persist } from "zustand/middleware";
 import type { IExperience, IResumeData } from "../types";
 import { data } from "../utils/data";
 import { ParagraphId } from "../enums";
-import { v4 as uuidv4 } from "uuid";
 
 interface State {
     themeColor: string;
@@ -20,7 +19,9 @@ interface State {
         id: ParagraphId;
         title: string;
     }) => void;
-    setExperience: (exp: any) => void;
+    setExperience: (exp: IExperience) => void;
+    setEditedExperience: (exp: IExperience) => void;
+    setDeleteExperience: (id: string) => void;
 }
 
 export const useGeneralStore = create<State>()(
@@ -93,14 +94,60 @@ export const useGeneralStore = create<State>()(
                                           ...paragraph,
                                           description: [
                                               ...paragraph.description,
-                                              {
-                                                  ...newExperience,
-                                                  id: uuidv4(),
-                                              },
+                                              newExperience,
                                           ],
                                       }
                                     : paragraph
                         ),
+                    },
+                }));
+            },
+            setEditedExperience: (editedExp: IExperience) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        paragraphs: state.data.paragraphs.map((paragraph) => {
+                            if (paragraph.id !== ParagraphId.EXPERIENCE)
+                                return paragraph;
+                            if (Array.isArray(paragraph.description)) {
+                                const description =
+                                    paragraph.description as IExperience[];
+                                return {
+                                    ...paragraph,
+                                    description: description.map((exp) =>
+                                        exp.id === editedExp.id
+                                            ? editedExp
+                                            : exp
+                                    ),
+                                };
+                            }
+
+                            return paragraph;
+                        }),
+                    },
+                }));
+            },
+            setDeleteExperience: (id: string) => {
+                set((state) => ({
+                    data: {
+                        ...state.data,
+                        paragraphs: state.data.paragraphs.map((paragraph) => {
+                            if (paragraph.id !== ParagraphId.EXPERIENCE)
+                                return paragraph;
+
+                            if (Array.isArray(paragraph.description)) {
+                                const description =
+                                    paragraph.description as IExperience[];
+                                return {
+                                    ...paragraph,
+                                    description: description.filter(
+                                        (exp) => exp.id !== id
+                                    ),
+                                };
+                            }
+
+                            return paragraph;
+                        }),
                     },
                 }));
             },
