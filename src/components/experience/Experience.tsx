@@ -19,7 +19,7 @@ export const Experience: FC<Props> = ({ description }) => {
     };
 
     return (
-        <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify">
+        <div className="font-medium text-xs flex-4/5 whitespace-pre-line text-justify pt-1">
             {editing ? (
                 <EditExperience
                     jobs={description}

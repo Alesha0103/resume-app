@@ -47,7 +47,7 @@ export const Paragraph: FC<Props> = ({
     }, [paragraph]);
 
     return (
-        <div className={cn("p-page", sectionClassName)}>
+        <div className={cn("p-page flex flex-col gap-y-4", sectionClassName)}>
             <div className="flex gap-x-2">
                 <Input
                     outerClassName="flex-1/5 text-xs"

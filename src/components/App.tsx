@@ -3,7 +3,7 @@ import { Paragraph } from "./ui/Paragraph";
 import { Sample } from "./ui/Sample";
 
 import { useGeneralStore } from "../store/general";
-import { cn, handleDownloadPdf } from "../utils";
+import { handleDownloadPdf } from "../utils";
 import { Header } from "./header/Header";
 
 // TODO: исправить PDF сохранение!!!
@@ -72,17 +72,12 @@ export const App = () => {
                 style={{ "--theme-color": themeColor } as React.CSSProperties}
             >
                 <Header />
-                <section className="bg-white ml-0.5 mr-0.5">
+                <section className="bg-white ml-0.5 mr-0.5 py-9">
                     {data.paragraphs.map((p, idx) => {
                         return (
                             <Paragraph
                                 key={p.id}
                                 paragraph={p}
-                                sectionClassName={cn(
-                                    idx === 0 && "pt-9",
-                                    idx === data.paragraphs.length - 1 &&
-                                        "pb-10"
-                                )}
                                 isDivider={idx !== data.paragraphs.length - 1}
                             />
                         );
